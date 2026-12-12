@@ -41,14 +41,9 @@ namespace SongCore
         {
             BasicUI.GetIcons();
 
-            if (!File.Exists(Collections.DataPath))
-            {
-                File.Create(Collections.DataPath);
-            }
-            else
-            {
-                _ = Collections.LoadCachedSongDataAsync();
-            }
+            // The cache file is written on the first save; creating it empty here left an unreadable file
+            // (and an open handle) if the game closed before that save.
+            _ = Collections.LoadCachedSongDataAsync();
 
             Collections.RegisterCustomCharacteristic(BasicUI.MissingCharIcon!, "Missing Characteristic", "Missing Characteristic", "MissingCharacteristic", "MissingCharacteristic", false, false, 1000);
             Collections.RegisterCustomCharacteristic(BasicUI.LightshowIcon!, "Lightshow", "Lightshow", "Lightshow", "Lightshow", false, false, 100);

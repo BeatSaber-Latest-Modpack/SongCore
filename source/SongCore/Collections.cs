@@ -76,7 +76,8 @@ namespace SongCore
 
         internal static async Task LoadCachedSongDataAsync()
         {
-            if (!File.Exists(DataPath))
+            // Older versions created an empty file on first launch; an empty file just means no cache yet.
+            if (!File.Exists(DataPath) || new FileInfo(DataPath).Length == 0)
             {
                 return;
             }
