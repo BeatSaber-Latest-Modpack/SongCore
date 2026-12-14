@@ -381,7 +381,9 @@ namespace SongCore
 
                     // Get Levels from CustomLevels and CustomWIPLevels folders
                     var songFolders = new DirectoryInfo(_customLevelsPath).EnumerateDirectories()
-                        .Concat(new DirectoryInfo(_customWIPPath).EnumerateDirectories())
+                        // The Cache folder holds the extracted WIP zips, which are loaded separately as cached WIP levels.
+                        .Concat(new DirectoryInfo(_customWIPPath).EnumerateDirectories()
+                            .Where(d => !string.Equals(d.Name, "Cache", StringComparison.OrdinalIgnoreCase)))
                         .Where(d => d.Exists && !CustomLevelPathHelper.IsHiddenDirectory(d))
                         .Select(d => d.FullName)
                         .ToArray();
